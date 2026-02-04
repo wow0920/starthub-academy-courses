@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { LuStar } from "react-icons/lu";
 import { courses } from "@/lib/data/courses";
 
@@ -21,10 +22,12 @@ export default function Home() {
               className="flex overflow-hidden flex-col bg-white rounded-2xl border shadow-lg transition-all group border-zinc-200 hover:shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
             >
               <div className="overflow-hidden relative w-full h-48 bg-zinc-100 dark:bg-zinc-800">
-                <img
+                <Image
                   src={course.thumbnail}
                   alt={course.title}
-                  className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-110"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
               </div>
               <div className="flex flex-col flex-1 p-6">
